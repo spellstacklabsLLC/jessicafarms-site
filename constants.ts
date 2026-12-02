@@ -129,61 +129,76 @@ export interface Market {
 
 export const MARKET_SCHEDULE: Market[] = [
   
+
   {
-    name: "Barberton Christmas Walk",
-    day: "Sat, Nov 28",
-    time: "2 – 8 PM",
-    location: "Barberton",
-    description: "Celebrate the season in downtown Barberton! Enjoy sweet holiday treats, hot honey, and gifts."
+    "name": "720 Holiday Market #1",
+    "day": "Fri, Dec 4",
+    "time": "4 – 8 PM",
+    "location": "Oakwood Square, Canton",
+    "description": "Kick off holiday shopping under the market lights with our handcrafted creamed honeys."
   },
   {
-    name: "720 Holiday Market #1",
-    day: "Fri, Dec 4",
-    time: "4 – 8 PM",
-    location: "Oakwood Square, Canton",
-    description: "Kick off holiday shopping under the market lights with our handcrafted creamed honeys."
+    "name": "Mistletoe Market",
+    "day": "Sat, Dec 5",
+    "time": "9 AM – 3 PM",
+    "location": "Hartville MarketPlace",
+    "description": "Find us at Hartville MarketPlace for the annual Mistletoe Market featuring our best-selling artisanal honey."
   },
   {
-    name: "720 Holiday Market #2",
-    day: "Sat, Dec 5",
-    time: "12 – 4 PM",
-    location: "Oakwood Square, Canton",
-    description: "Afternoon festive market at Oakwood Square with small-batch honeys and holiday gift sets."
+    "name": "720 Holiday Market #2",
+    "day": "Sat, Dec 5",
+    "time": "12 – 4 PM",
+    "location": "Oakwood Square, Canton",
+    "description": "Afternoon festive market at Oakwood Square with small-batch honeys and holiday gift sets."
   },
   {
-    name: "Mistletoe Market",
-    day: "Sat, Dec 5",
-    time: "9 AM – 3 PM",
-    location: "Hartville MarketPlace",
-    description: "Find us at Hartville MarketPlace for the annual Mistletoe Market featuring our best-selling artisanal honey."
+    "name": "720 Holiday Market #3",
+    "day": "Fri, Dec 11",
+    "time": "4 – 8 PM",
+    "location": "Oakwood Square, Canton",
+    "description": "Festive evening market in Canton featuring our limited small-batch honey creations and stocking stuffers."
   },
   {
-    name: "720 Holiday Market #3",
-    day: "Fri, Dec 11",
-    time: "4 – 8 PM",
-    location: "Oakwood Square, Canton",
-    description: "Festive evening market in Canton featuring our limited small-batch honey creations and stocking stuffers."
+    "name": "720 Holiday Market #4",
+    "day": "Sat, Dec 12",
+    "time": "12 – 4 PM",
+    "location": "Oakwood Square, Canton",
+    "description": "Catch us for Saturday holiday shopping at Oakwood Square with whipped creamed honey and sweet gifts."
   },
   {
-    name: "720 Holiday Market #4",
-    day: "Sat, Dec 12",
-    time: "12 – 4 PM",
-    location: "Oakwood Square, Canton",
-    description: "Catch us for Saturday holiday shopping at Oakwood Square with whipped creamed honey and sweet gifts."
+    "name": "Christmas in the Valley",
+    "day": "Sun, Dec 13",
+    "time": "Starts 11 AM",
+    "location": "Valley City",
+    "description": "A magical holiday tradition in Valley City! Stop by our booth for sweet holiday cheer, raw honey, and hot honey."
   },
   {
-    name: "Christmas in the Valley",
-    day: "Sun, Dec 13",
-    time: "Starts 11 AM",
-    location: "Valley City",
-    description: "A magical holiday tradition in Valley City! Stop by our booth for sweet holiday cheer, raw honey, and hot honey."
+    "name": "Canton Farmers Market: Hollydays",
+    "day": "Sat, Dec 19",
+    "time": "10 AM – 1 PM",
+    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
+    "description": "Celebrate the opening day of the indoor farmers market season! Shop our raw honey, hot honey, specialty creamed honeys, and festive holiday gifts."
   },
   {
     "name": "Holiday Craft Show & Vendor Event",
     "day": "Sat, Dec 19",
-    "time": "11 AM - 3 PM",
+    "time": "11 AM – 3 PM",
     "location": "Wayne County Fairgrounds Event Center, Wooster, OH",
     "description": "Meet Santa and the Grinch, shop local vendors, and enjoy some holiday cheer! Visit our booth for raw honey, hot honey, specialty creamed honey, and festive honey gifts. Free admission and parking!"
+  },
+  {
+    "name": "Canton Farmers Market: Winterfest",
+    "day": "Sat, Jan 16",
+    "time": "10 AM – 1 PM",
+    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
+    "description": "Warm up your winter with locally produced raw honey, handcrafted creamed honey, and our signature hot honey at Canton's indoor farmers market."
+  },
+  {
+    "name": "Canton Farmers Market: Art for All",
+    "day": "Sat, Feb 20",
+    "time": "10 AM – 1 PM",
+    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
+    "description": "Celebrate local creativity and agriculture at the Canton Museum of Art. Stop by our booth to discover your new favorite honey flavor!"
   },
   {
     "name": "Oddmall: Expedition Elsewhere",
@@ -198,7 +213,29 @@ export const MARKET_SCHEDULE: Market[] = [
     "time": "TBD",
     "location": "Wayne County Fairgrounds, Wooster, OH",
     "description": "Join us for day two of Oddmall! Discover unusual treasures, enjoy live entertainment, and explore our delicious selection of specialty honey products. Free admission and parking!"
+  },
+  {
+    "name": "Canton Farmers Market: Spring Fest",
+    "day": "Sat, Mar 20",
+    "time": "10 AM – 1 PM",
+    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
+    "description": "Welcome spring with local farmers, artisans, and delicious handcrafted honey. Come talk bees and explore our specialty honey flavors!"
+  },
+  {
+    "name": "Canton Farmers Market: Taste of Downtown",
+    "day": "Sat, Apr 17",
+    "time": "10 AM – 1 PM",
+    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
+    "description": "Experience the flavors of downtown Canton! Discover our locally produced raw honey, gourmet creamed honeys, and signature hot honey."
+  },
+  {
+    "name": "Canton Farmers Market: Let's Grow!",
+    "day": "Sat, May 15",
+    "time": "10 AM – 1 PM",
+    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
+    "description": "Celebrate the growing season with local farmers and producers. Stock up on your favorite honey and learn about the incredible world of honeybees!"
   }
+
 
 ];
 
