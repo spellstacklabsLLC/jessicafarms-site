@@ -6,6 +6,14 @@ import { fileURLToPath } from "url";
 import cors from "cors";
 import Stripe from "stripe";
 import { PRODUCTS } from "./constants.js"; // Import products for price verification
+import {
+  computeServerCartPricing,
+  getOrCreateMarket15Coupon,
+  normalizeEmail,
+  recordCompletedCustomerOrder,
+  validatePromoForOrder,
+  MARKET15_CODE,
+} from "./promoService.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,6 +29,14 @@ function getStripe() {
     stripe = new Stripe(key);
   }
   return stripe;
+}
+
+function getOptionalStripe(): Stripe | null {
+  try {
+    return process.env.STRIPE_SECRET_KEY ? getStripe() : null;
+  } catch {
+    return null;
+  }
 }
 
 async function startServer() {
@@ -73,72 +89,162 @@ async function startServer() {
     }
   });
 
+  // Server-side promotional code validation route (for live checkout preview before payment)
+  app.post("/api/validate-promo", async (req, res) => {
+    try {
+      const { code, email, items } = req.body || {};
+      const stripeClient = getOptionalStripe();
+      const result = await validatePromoForOrder({
+        code,
+        email,
+        rawItems: items,
+        stripeClient,
+      });
+
+      if (!result.valid) {
+        return res.status(400).json(result);
+      }
+
+      return res.json(result);
+    } catch (error) {
+      console.error("Promo Validation Error:", error);
+      return res.status(500).json({
+        valid: false,
+        message: "Unable to validate promotional code right now. Please try again.",
+      });
+    }
+  });
+
+  // Confirm paid Stripe Checkout session upon return so repeat MARKET15 redemptions are blocked
+  app.post("/api/confirm-checkout-session", async (req, res) => {
+    try {
+      const sessionId = typeof req.body?.sessionId === "string" ? req.body.sessionId.trim() : "";
+      if (!sessionId || !sessionId.startsWith("cs_")) {
+        return res.status(400).json({ error: "Invalid checkout session ID." });
+      }
+
+      const stripeClient = getStripe();
+      const session = await stripeClient.checkout.sessions.retrieve(sessionId);
+
+      if (session.payment_status !== "paid") {
+        return res.json({
+          confirmed: false,
+          payment_status: session.payment_status,
+        });
+      }
+
+      const paidEmail =
+        session.customer_details?.email ||
+        session.customer_email ||
+        session.metadata?.customer_email;
+
+      const usedMarket15 =
+        session.metadata?.promo_code?.toUpperCase() === MARKET15_CODE;
+
+      if (paidEmail) {
+        recordCompletedCustomerOrder(paidEmail, {
+          sessionId: session.id,
+          usedMarket15,
+        });
+      }
+
+      return res.json({
+        confirmed: true,
+        payment_status: session.payment_status,
+        promo_redeemed: usedMarket15,
+      });
+    } catch (error) {
+      console.error("Confirm Checkout Session Error:", error);
+      return res.status(500).json({
+        error: "Could not verify checkout session.",
+      });
+    }
+  });
+
   // Stripe Checkout Session Route
   app.post("/api/create-checkout-session", async (req, res) => {
     try {
-      const { items, email } = req.body;
+      const { items, email, promoCode } = req.body || {};
+
+      const normalizedEmail = normalizeEmail(email);
+      if (!normalizedEmail) {
+        return res.status(400).json({
+          error: "Please enter a valid email address to continue to checkout.",
+        });
+      }
+
+      let pricing;
+      try {
+        pricing = computeServerCartPricing(items);
+      } catch (cartError) {
+        return res.status(400).json({
+          error: cartError instanceof Error ? cartError.message : "Invalid cart items.",
+        });
+      }
+
       const stripeClient = getStripe();
+      const origin =
+        req.headers.origin ||
+        (req.headers.host ? `${req.protocol}://${req.headers.host}` : `http://localhost:${PORT}`);
 
-      // Build Stripe line items: Hot Honey is $14.00, and all creamed honeys are $10.00 each
-      const lineItems: any[] = [];
+      // Re-validate promotional code strictly server-side if one was provided
+      let appliedPromo: {
+        code: string;
+        discountPercent: number;
+        discountCents: number;
+      } | null = null;
 
-      items.forEach((item: any) => {
-        if (item.id === "hot-honey-holiday-bundle") {
-          lineItems.push({
-            price_data: {
-              currency: "usd",
-              product_data: {
-                name: "Jessica Farms Hot Honey Holiday Bundle (3-Pack)",
-                description: "Limited-time holiday 3-pack of 12 oz squeeze bottles made with real Ohio wildflower honey, habanero & ghost peppers. Free Shipping included.",
-                images: [`${req.headers.origin}/assets/holiday-hot-honey-bundle.jpg`],
-              },
-              unit_amount: 3999, // $39.99 Holiday Bundle
-            },
-            quantity: item.quantity,
-          });
-        } else if (item.id === "hot-honey" || item.id === "hot-honey-single") {
-          lineItems.push({
-            price_data: {
-              currency: "usd",
-              product_data: {
-                name: "Jessica Farms Hot Honey",
-                description: "12 oz jar — made with real honey, habanero & ghost peppers. Sweet heat with a serious kick.",
-                images: [`${req.headers.origin}/assets/hot-honey.jpg`],
-              },
-              unit_amount: 1400, // $14.00
-            },
-            quantity: item.quantity,
-          });
-        } else {
-          const product = PRODUCTS.find((p) => p.id === item.id);
-          const name = product?.name || item.name || "Creamed Honey";
-          const description = product?.description || item.description || "Small-batch creamed honey (5oz jar)";
-          const imageUrl = product?.imageUrl || item.imageUrl || '/assets/regular-honey.jpg';
+      if (typeof promoCode === "string" && promoCode.trim().length > 0) {
+        const promoResult = await validatePromoForOrder({
+          code: promoCode,
+          email: normalizedEmail,
+          rawItems: items,
+          stripeClient,
+        });
 
-          lineItems.push({
-            price_data: {
-              currency: "usd",
-              product_data: {
-                name,
-                description,
-                images: [imageUrl.startsWith("http") ? imageUrl : `${req.headers.origin}${imageUrl}`],
-              },
-              unit_amount: 1000, // $10.00 each
-            },
-            quantity: item.quantity,
+        if (!promoResult.valid || !promoResult.code) {
+          return res.status(400).json({
+            error: promoResult.message,
+            errorCode: promoResult.errorCode,
           });
         }
-      });
 
-      const hasHolidayBundle = Array.isArray(items) && items.some(
-        (item: any) => item.id === "hot-honey-holiday-bundle" && Number(item.quantity) > 0
-      );
+        appliedPromo = {
+          code: promoResult.code,
+          discountPercent: promoResult.discountPercent || 15,
+          discountCents: promoResult.discountCents,
+        };
+      }
+
+      const lineItems = pricing.items.map((item) => ({
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: item.name,
+            description: item.description,
+            images: [
+              item.imageUrl.startsWith("http")
+                ? item.imageUrl
+                : `${origin}${item.imageUrl}`,
+            ],
+          },
+          unit_amount: item.unitAmountCents,
+        },
+        quantity: item.quantity,
+      }));
+
+      let discounts: { coupon: string }[] | undefined;
+      if (appliedPromo) {
+        const couponId = await getOrCreateMarket15Coupon(stripeClient);
+        discounts = [{ coupon: couponId }];
+      }
 
       const session = await stripeClient.checkout.sessions.create({
         payment_method_types: ["card"],
         line_items: lineItems,
         mode: "payment",
-        ...(email ? { customer_email: email } : {}),
+        customer_email: normalizedEmail,
+        ...(discounts ? { discounts } : {}),
         invoice_creation: {
           enabled: true,
         },
@@ -153,10 +259,10 @@ async function startServer() {
             shipping_rate_data: {
               type: "fixed_amount",
               fixed_amount: {
-                amount: hasHolidayBundle ? 0 : 999, // Free shipping with Hot Honey Holiday Bundle, otherwise $9.99 flat rate
+                amount: pricing.shippingCents, // Free shipping with Holiday Bundle, otherwise $9.99 flat rate (never discounted)
                 currency: "usd",
               },
-              display_name: hasHolidayBundle
+              display_name: pricing.hasFreeShippingBundle
                 ? "Free Shipping (Hot Honey Holiday Bundle)"
                 : "Standard Flat Rate Shipping",
               delivery_estimate: {
@@ -166,19 +272,30 @@ async function startServer() {
             },
           },
         ],
-        success_url: `${req.headers.origin}/?success=true`,
-        cancel_url: `${req.headers.origin}/?canceled=true`,
+        success_url: `${origin}/?success=true&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${origin}/?canceled=true`,
         metadata: {
-          order_items: JSON.stringify(items.map((i: any) => ({
-            id: i.id,
-            q: i.quantity,
-            name: i.name,
-            description: i.description
-          }))),
-          item_details: items
-            .map((i: any) => `${i.name} (${i.quantity}x)`)
-            .join(" | ")
-        }
+          customer_email: normalizedEmail,
+          ...(appliedPromo
+            ? {
+                promo_code: appliedPromo.code,
+                discount_percent: String(appliedPromo.discountPercent),
+                discount_cents: String(appliedPromo.discountCents),
+              }
+            : {}),
+          subtotal_cents: String(pricing.subtotalCents),
+          shipping_cents: String(pricing.shippingCents),
+          order_items: JSON.stringify(
+            pricing.items.map((i) => ({
+              id: i.id,
+              q: i.quantity,
+              name: i.name,
+            }))
+          ),
+          item_details: pricing.items
+            .map((i) => `${i.name} (${i.quantity}x)`)
+            .join(" | "),
+        },
       });
 
       res.json({ url: session.url });
@@ -340,10 +457,17 @@ async function startServer() {
     try {
       const stripeClient = getStripe();
       const session = await stripeClient.checkout.sessions.retrieve(req.params.sessionId);
+      const customerEmail = session.customer_email || session.customer_details?.email;
+      if (session.payment_status === "paid" && customerEmail) {
+        recordCompletedCustomerOrder(customerEmail, {
+          sessionId: session.id,
+          usedMarket15: false,
+        });
+      }
       res.json({
         id: session.id,
         payment_status: session.payment_status,
-        customer_email: session.customer_email || session.customer_details?.email,
+        customer_email: customerEmail,
         amount_total: session.amount_total,
         metadata: session.metadata,
       });
@@ -362,8 +486,7 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
-    
-    app.get("/{*splat}", (req, res) => {
+    app.get("*", (req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
   }

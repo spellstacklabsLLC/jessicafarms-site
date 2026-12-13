@@ -484,6 +484,16 @@ const App: React.FC = () => {
     }
     const query = new URLSearchParams(window.location.search);
     if (query.get('success')) {
+      const sessionId = query.get('session_id');
+      if (sessionId) {
+        fetch('/api/confirm-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId }),
+        }).catch((err) => {
+          console.error('Failed to confirm checkout session:', err);
+        });
+      }
       setOrderComplete(true);
       setCart([]); // Clear cart on success
       // Remove the query param from URL without refreshing
@@ -1259,7 +1269,7 @@ const App: React.FC = () => {
                           alt="Jessica Farms Creamed Honey" 
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-105 contrast-105 saturate-110"
                           onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'assets/hothoneypromo2.jpg';
+                            (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/honeyjar/400/300';
                           }}
                         />
                         <div className="absolute top-3 left-3 bg-[#d9a520] text-[#1a4332] text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full shadow-md">
@@ -1462,7 +1472,7 @@ const App: React.FC = () => {
                             alt="Jessica Farms Hot Honey" 
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-105 contrast-105"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = 'assets/hothoneypromo2.png';
+                              (e.target as HTMLImageElement).src = '/assets/hothoneypromo2.png';
                             }}
                           />
                           <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">

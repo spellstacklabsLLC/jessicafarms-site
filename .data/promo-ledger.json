@@ -1,0 +1,29 @@
+{
+  "customers": {
+    "jamesquinndeveloper@gmail.com": {
+      "email": "jamesquinndeveloper@gmail.com",
+      "orderCount": 4,
+      "redeemedCodes": [],
+      "sessionIds": [
+        "cs_test_a1aoIFYOLvCOcXwvPA0pihWV9p5FCgoVBw1J3kEVkiMQMTWLaTkdr5bTsE",
+        "cs_test_a16EhzgZkFjfrRj0zNolLhEqgYXfgiRhM3Sobri4wjxBaNYApGhM7EEhgd",
+        "cs_test_a1HakPQ91f30B4pUEbKvFPLn8HS935OJJpU204JYiBKBfYcxCXBpQFmXEH",
+        "cs_test_a1LY9Yvp3USWaiTc2mks5Rj7NE2q5GWLX1PxFyE8Cvswb6Nw1VD5F5UdUe"
+      ],
+      "firstOrderAt": "2026-12-13T15:37:44.069Z",
+      "lastOrderAt": "2026-12-13T15:37:44.074Z"
+    },
+    "jamesquinnde1veloper@gmail.com": {
+      "email": "jamesquinnde1veloper@gmail.com",
+      "orderCount": 1,
+      "redeemedCodes": [
+        "MARKET15"
+      ],
+      "sessionIds": [
+        "cs_test_a0gYQfBAXw3VuaFhA5Uq8EXoYZnd0ilG3MZK3q1ToKh5dlRHRt2uIe9Bpw"
+      ],
+      "firstOrderAt": "2026-12-13T15:40:12.388Z",
+      "lastOrderAt": "2026-12-13T15:40:12.388Z"
+    }
+  }
+}
