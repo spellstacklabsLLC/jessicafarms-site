@@ -260,7 +260,11 @@ const Checkout: React.FC<CheckoutProps> = ({ items, onSuccess, onBack, onUpdateQ
                     <img 
                       src={item.imageUrl} 
                       alt={item.name} 
-                      className="w-14 h-14 object-cover rounded-xl shadow-sm bg-amber-500/10 border border-honey/10" 
+                      className={`w-14 h-14 rounded-xl shadow-sm border border-honey/10 ${
+                        item.id === 'hametown-honey'
+                          ? 'object-contain object-center bg-[#10261c]'
+                          : 'object-cover bg-amber-500/10'
+                      }`}
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%23d9a520" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>';
                       }}
@@ -271,6 +275,8 @@ const Checkout: React.FC<CheckoutProps> = ({ items, onSuccess, onBack, onUpdateQ
                     <p className="text-[10px] text-amber-600 font-sans uppercase tracking-wider font-extrabold mt-0.5">
                       {item.id === 'hot-honey-holiday-bundle'
                         ? 'Holiday 3-Bottle Bundle • $39.99 • Free Shipping'
+                        : item.id === 'hametown-honey'
+                        ? '1 lb Bottle • Pure Raw Local Honey • $14.00'
                         : item.id.includes('hot-honey') || item.priceNumber === 14
                         ? '12 oz Jar • Hot Honey • $14.00'
                         : 'Creamed Honey • $10.00'}
@@ -305,6 +311,8 @@ const Checkout: React.FC<CheckoutProps> = ({ items, onSuccess, onBack, onUpdateQ
                   <span className="font-serif-modern text-xs text-stone-600 font-black italic block mt-1">
                     {item.id === 'hot-honey-holiday-bundle'
                       ? `${item.quantity} Bundle${item.quantity > 1 ? 's' : ''} (${item.quantity * 3} Bottles)`
+                      : item.id === 'hametown-honey'
+                      ? `${item.quantity} Bottle${item.quantity > 1 ? 's' : ''}`
                       : `${item.quantity} Jar${item.quantity > 1 ? 's' : ''}`}
                   </span>
                 </div>

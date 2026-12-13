@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Page, Product, CartItem } from './types';
-import { PRODUCTS, INTRO_VIDEO, CONFIG, COMING_SOON_PRODUCTS, HOT_HONEY_PRODUCT, HOT_HONEY_HOLIDAY_BUNDLE } from './constants';
+import { PRODUCTS, INTRO_VIDEO, CONFIG, COMING_SOON_PRODUCTS, HOT_HONEY_PRODUCT, HOT_HONEY_HOLIDAY_BUNDLE, HAMETOWN_HONEY_PRODUCT } from './constants';
 import GamesSection from './components/Games';
 import Checkout from './components/Checkout';
 import InquiryModal from './components/InquiryModal';
@@ -9,7 +9,7 @@ import ContactSection from './components/ContactSection';
 import Homepage from './components/Homepage';
 import WholesaleOrder from './components/WholesaleOrder';
 import HolidayPromoModal from './components/HolidayPromoModal';
-import { ShoppingCart, ShoppingBag, ChevronDown, Trash2, Volume2, Flame, Sparkles, ShieldCheck, Plus, Minus, ArrowRight, Check, Truck } from 'lucide-react';
+import { ShoppingCart, ShoppingBag, ChevronDown, Trash2, Volume2, Flame, Sparkles, ShieldCheck, Plus, Minus, ArrowRight, Check, Truck, MapPin } from 'lucide-react';
 
 const BeeItem: React.FC<{ scale: number }> = ({ scale }) => {
   const [pos, setPos] = useState({ x: Math.random() * 80 + 10, y: Math.random() * 80 + 10 });
@@ -396,9 +396,10 @@ const App: React.FC = () => {
   
   const [selectedFlavor, setSelectedFlavor] = useState<Product>(PRODUCTS[0]);
 
-  // Hot Honey Market Stand state
+  // Hot Honey & Hametown Honey Market Stand state
   const [hotHoneyQty, setHotHoneyQty] = useState(1);
   const [holidayBundleQty, setHolidayBundleQty] = useState(1);
+  const [hametownHoneyQty, setHametownHoneyQty] = useState(1);
 
   // Christmas Hot Honey Holiday Bundle Promotional Pop-up state
   const [showHolidayPromo, setShowHolidayPromo] = useState(false);
@@ -1472,7 +1473,7 @@ const App: React.FC = () => {
                             alt="Jessica Farms Hot Honey" 
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-105 contrast-105"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = '/assets/hothoneypromo2.png';
+                              (e.target as HTMLImageElement).src = 'assets/hothoneypromo2.png';
                             }}
                           />
                           <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
@@ -1566,6 +1567,125 @@ const App: React.FC = () => {
                         </div>
                       </div>
 
+                    </div>
+                  </div>
+
+                  {/* HAMETOWN HONEY STANDOUT SECTION ($14.00 · 1 LB BOTTLE) */}
+                  <div
+                    id="marketstand-hametown-honey"
+                    className="relative overflow-hidden bg-gradient-to-br from-[#10261c] via-[#173527] to-[#0b1c14] text-[#fdfcf8] rounded-[2.5rem] border-2 border-[#d9a520]/50 shadow-2xl p-6 md:p-8 lg:p-10 transition-all duration-300 group"
+                  >
+                    {/* Ambient Glow Orbs */}
+                    <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#d9a520]/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div className="absolute -left-16 -bottom-16 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                      {/* Left: Product Bottle Image Frame */}
+                      <div className="lg:col-span-5 flex justify-center">
+                        <div className="relative w-full max-w-[340px] aspect-square rounded-[2.2rem] overflow-hidden border-2 border-[#d9a520]/60 shadow-[0_20px_45px_rgba(0,0,0,0.7)] bg-black/40 group-hover:border-[#d9a520] transition-all duration-500 flex items-center justify-center">
+                          <img
+                            src={HAMETOWN_HONEY_PRODUCT.imageUrl}
+                            alt="Hametown Honey — 1 lb Bottle of 100% Pure Raw Local Honey from Hametown, Ohio"
+                            className="w-full h-full object-contain object-center filter brightness-105 contrast-105"
+                            referrerPolicy="no-referrer"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = 'assets/hametownhoneypromo.png';
+                            }}
+                          />
+                          <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
+                            <span className="inline-flex items-center gap-1.5 bg-[#d9a520] text-[#1a4332] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-lg">
+                              <Sparkles className="w-3.5 h-3.5 text-[#1a4332]" />
+                              100% Pure &amp; Raw
+                            </span>
+                          </div>
+                          <div className="absolute bottom-4 right-4 z-20">
+                            <span className="bg-black/80 backdrop-blur-md text-[#d9a520] border border-[#d9a520]/40 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-lg">
+                              1 lb Bottle
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right: Local Harvest Story, Limited Availability & Add to Cart */}
+                      <div className="lg:col-span-7 space-y-5 text-left">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#d9a520]/20 text-[#f4d378] border border-[#d9a520]/40 rounded-full text-[10px] font-black uppercase tracking-[0.22em]">
+                            <MapPin className="w-3 h-3 text-[#d9a520]" />
+                            Hametown, Ohio Harvest
+                          </div>
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/15 text-amber-200 border border-amber-400/35 rounded-full text-[10px] font-black uppercase tracking-widest">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                            Limited Availability
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <h4 className="text-3xl md:text-4xl lg:text-5xl font-serif-modern font-black italic tracking-tight text-[#fdfcf8] leading-tight">
+                            Hametown Honey
+                          </h4>
+                          <p className="text-stone-200/90 text-sm md:text-base font-serif-modern italic leading-relaxed">
+                            100% pure, raw, unfiltered local honey.
+                          </p>
+                        </div>
+
+                        {/* Price & Quantity Selector Container */}
+                        <div className="bg-white/5 border border-[#d9a520]/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                          <div>
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-4xl font-serif-modern font-black text-[#d9a520] italic leading-none">$14.00</span>
+                              <span className="text-xs text-stone-300 uppercase font-sans font-bold tracking-wider">/ 1 lb bottle</span>
+                            </div>
+                            <span className="text-[10px] text-stone-300/80 font-serif-modern italic block mt-1">
+                              Total: ${(hametownHoneyQty * HAMETOWN_HONEY_PRODUCT.priceNumber).toFixed(2)} USD
+                            </span>
+                          </div>
+
+                          {/* Interactive Quantity Selector */}
+                          <div className="flex items-center gap-2 bg-stone-900/80 border border-stone-700/80 rounded-xl p-1">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-stone-400 px-2 select-none">Qty:</span>
+                            <button
+                              type="button"
+                              onClick={() => setHametownHoneyQty(q => Math.max(1, q - 1))}
+                              className="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 active:scale-95 text-[#d9a520] font-black flex items-center justify-center transition-all cursor-pointer select-none"
+                              aria-label="Decrease Hametown Honey quantity"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="w-6 text-center font-mono font-bold text-sm text-[#fdfcf8]">
+                              {hametownHoneyQty}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setHametownHoneyQty(q => Math.min(24, q + 1))}
+                              className="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 active:scale-95 text-[#d9a520] font-black flex items-center justify-center transition-all cursor-pointer select-none"
+                              aria-label="Increase Hametown Honey quantity"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Add to Cart CTA Button */}
+                        <div className="pt-2">
+                          <button
+                            type="button"
+                            onClick={() => addToCart(HAMETOWN_HONEY_PRODUCT, hametownHoneyQty)}
+                            className="w-full sm:w-auto py-4 px-8 rounded-2xl text-xs font-black uppercase tracking-widest bg-[#d9a520] hover:bg-[#c4951b] active:scale-95 text-[#1a4332] hover:shadow-[0_10px_30px_rgba(217,165,32,0.35)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-xl"
+                          >
+                            <ShoppingCart className="w-4 h-4" />
+                            <span>Add to Cart</span>
+                          </button>
+                        </div>
+
+                        {/* Security & Farm Guarantee Notice */}
+                        <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[10px] text-stone-300/80 font-serif-modern italic">
+                          <div className="flex items-center gap-1.5">
+                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>Encrypted 256-bit checkout processed safely by Stripe</span>
+                          </div>
+                          <span className="text-[#d9a520]/90">Harvested in Hametown, OH · Limited Small Batch</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
 

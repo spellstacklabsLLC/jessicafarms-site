@@ -218,6 +218,17 @@ export const HOT_HONEY_HOLIDAY_BUNDLE: Product = {
   imageUrl: '/assets/holiday-hot-honey-bundle.jpg'
 };
 
+
+export const HAMETOWN_HONEY_PRODUCT: Product = {
+  id: 'hametown-honey',
+  name: 'Hametown Honey',
+  price: '$14.00',
+  priceNumber: 14.00,
+  description: '100% pure, raw, unfiltered local honey harvested from our own honeybees in Hametown, Ohio. Sold in 1 lb bottles with limited seasonal availability.',
+  category: 'hive',
+  imageUrl: '/assets/honey-jar.jpg'
+};
+
 export interface PartnershipLocation {
   id: string;
   name: string;

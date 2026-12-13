@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import type Stripe from 'stripe';
-import { PRODUCTS, HOT_HONEY_PRODUCT, HOT_HONEY_HOLIDAY_BUNDLE } from './constants';
+import { PRODUCTS, HOT_HONEY_PRODUCT, HOT_HONEY_HOLIDAY_BUNDLE, HAMETOWN_HONEY_PRODUCT } from './constants';
 
 export const MARKET15_CODE = 'MARKET15';
 export const MARKET15_DISCOUNT_PERCENT = 15;
@@ -130,6 +130,14 @@ export function computeServerCartPricing(rawItems: unknown): ServerCartPricing {
         description: '12 oz jar — made with real honey, habanero & ghost peppers. Sweet heat with a serious kick.',
         imageUrl: HOT_HONEY_PRODUCT.imageUrl,
         unitAmountCents: Math.round(HOT_HONEY_PRODUCT.priceNumber * 100), // 1400
+      };
+    } else if (id === HAMETOWN_HONEY_PRODUCT.id) {
+      resolved = {
+        id: HAMETOWN_HONEY_PRODUCT.id,
+        name: HAMETOWN_HONEY_PRODUCT.name,
+        description: HAMETOWN_HONEY_PRODUCT.description,
+        imageUrl: HAMETOWN_HONEY_PRODUCT.imageUrl,
+        unitAmountCents: Math.round(HAMETOWN_HONEY_PRODUCT.priceNumber * 100), // 1400
       };
     } else {
       const catalogProduct = PRODUCTS.find((p) => p.id === id);
