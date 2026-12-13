@@ -130,48 +130,7 @@ export interface Market {
 export const MARKET_SCHEDULE: Market[] = [
   
 
-  {
-    "name": "720 Holiday Market #1",
-    "day": "Fri, Dec 4",
-    "time": "4 – 8 PM",
-    "location": "Oakwood Square, Canton",
-    "description": "Kick off holiday shopping under the market lights with our handcrafted creamed honeys."
-  },
-  {
-    "name": "Mistletoe Market",
-    "day": "Sat, Dec 5",
-    "time": "9 AM – 3 PM",
-    "location": "Hartville MarketPlace",
-    "description": "Find us at Hartville MarketPlace for the annual Mistletoe Market featuring our best-selling artisanal honey."
-  },
-  {
-    "name": "720 Holiday Market #2",
-    "day": "Sat, Dec 5",
-    "time": "12 – 4 PM",
-    "location": "Oakwood Square, Canton",
-    "description": "Afternoon festive market at Oakwood Square with small-batch honeys and holiday gift sets."
-  },
-  {
-    "name": "720 Holiday Market #3",
-    "day": "Fri, Dec 11",
-    "time": "4 – 8 PM",
-    "location": "Oakwood Square, Canton",
-    "description": "Festive evening market in Canton featuring our limited small-batch honey creations and stocking stuffers."
-  },
-  {
-    "name": "720 Holiday Market #4",
-    "day": "Sat, Dec 12",
-    "time": "12 – 4 PM",
-    "location": "Oakwood Square, Canton",
-    "description": "Catch us for Saturday holiday shopping at Oakwood Square with whipped creamed honey and sweet gifts."
-  },
-  {
-    "name": "Christmas in the Valley",
-    "day": "Sun, Dec 13",
-    "time": "Starts 11 AM",
-    "location": "Valley City",
-    "description": "A magical holiday tradition in Valley City! Stop by our booth for sweet holiday cheer, raw honey, and hot honey."
-  },
+
   {
     "name": "Canton Farmers Market: Hollydays",
     "day": "Sat, Dec 19",
