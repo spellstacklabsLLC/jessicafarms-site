@@ -131,20 +131,7 @@ export const MARKET_SCHEDULE: Market[] = [
   
 
 
-  {
-    "name": "Canton Farmers Market: Hollydays",
-    "day": "Sat, Dec 19",
-    "time": "10 AM – 1 PM",
-    "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
-    "description": "Celebrate the opening day of the indoor farmers market season! Shop our raw honey, hot honey, specialty creamed honeys, and festive holiday gifts."
-  },
-  {
-    "name": "Holiday Craft Show & Vendor Event",
-    "day": "Sat, Dec 19",
-    "time": "11 AM – 3 PM",
-    "location": "Wayne County Fairgrounds Event Center, Wooster, OH",
-    "description": "Meet Santa and the Grinch, shop local vendors, and enjoy some holiday cheer! Visit our booth for raw honey, hot honey, specialty creamed honey, and festive honey gifts. Free admission and parking!"
-  },
+
   {
     "name": "Canton Farmers Market: Winterfest",
     "day": "Sat, Jan 16",
