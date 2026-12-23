@@ -130,7 +130,13 @@ export interface Market {
 export const MARKET_SCHEDULE: Market[] = [
   
 
-
+  {
+    "name": "Tack Swap & Craft Show",
+    "day": "Sat, Jan 9",
+    "time": "9 AM – 2 PM",
+    "location": "Wayne County Fairgrounds Event Center, 199 Vanover St, Wooster, OH 44691",
+    "description": "Join Jessica Farms at the Tack Swap & Craft Show and discover our locally produced raw honey, handcrafted creamed honey, and signature hot honey. Enjoy local vendors, crafts, food, raffles, and more!"
+  },
 
   {
     "name": "Canton Farmers Market: Winterfest",
@@ -173,6 +179,13 @@ export const MARKET_SCHEDULE: Market[] = [
     "time": "10 AM – 1 PM",
     "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
     "description": "Experience the flavors of downtown Canton! Discover our locally produced raw honey, gourmet creamed honeys, and signature hot honey."
+  },
+  {
+    "name": "Wonder Fest",
+    "day": "Sat, Apr 24",
+    "time": "10 AM – 4 PM",
+    "location": "The Common Ground, 220 N State Rd, Medina, OH 44256",
+    "description": "Celebrate imagination, curiosity, and the unexpected at Wonder Fest! Explore unique artisan vendors and discover Jessica Farms' locally produced raw honey, handcrafted creamed honey, and signature hot honey."
   },
   {
     "name": "Canton Farmers Market: Let's Grow!",
