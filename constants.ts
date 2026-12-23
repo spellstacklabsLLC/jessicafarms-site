@@ -137,13 +137,33 @@ export const MARKET_SCHEDULE: Market[] = [
     "location": "Wayne County Fairgrounds Event Center, 199 Vanover St, Wooster, OH 44691",
     "description": "Join Jessica Farms at the Tack Swap & Craft Show and discover our locally produced raw honey, handcrafted creamed honey, and signature hot honey. Enjoy local vendors, crafts, food, raffles, and more!"
   },
-
+  {
+    "name": "Great Northern Mall Vendor Market",
+    "day": "Sun, Jan 10",
+    "time": "TBD",
+    "location": "Great Northern Mall, 4954 Great Northern Blvd, North Olmsted, OH 44070",
+    "description": "Join Jessica Farms at Great Northern Mall and shop our locally produced raw wildflower honey, handcrafted flavored creamed honey, and signature hot honey alongside a variety of local vendors and small businesses!"
+  },
   {
     "name": "Canton Farmers Market: Winterfest",
     "day": "Sat, Jan 16",
     "time": "10 AM – 1 PM",
     "location": "Canton Museum of Art, 1001 Market Ave N, Canton, OH 44702",
     "description": "Warm up your winter with locally produced raw honey, handcrafted creamed honey, and our signature hot honey at Canton's indoor farmers market."
+  },
+  {
+    "name": "Belden Village Mall Valentine's Market",
+    "day": "Sat, Feb 6",
+    "time": "11 AM – 8 PM",
+    "location": "Belden Village Mall, 4230 Belden Village St NW, Canton, OH 44718",
+    "description": "Find something sweet for your Valentine! Shop our locally produced raw honey, handcrafted creamed honey, signature hot honey, and specialty honey gifts at Belden Village Mall."
+  },
+  {
+    "name": "Belden Village Mall Valentine's Market",
+    "day": "Sun, Feb 7",
+    "time": "11 AM – 6 PM",
+    "location": "Belden Village Mall, 4230 Belden Village St NW, Canton, OH 44718",
+    "description": "Celebrate Valentine's Day with Jessica Farms! Discover our delicious honey varieties and unique honey gifts while shopping with local vendors and small businesses."
   },
   {
     "name": "Canton Farmers Market: Art for All",
